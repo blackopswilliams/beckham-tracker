@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beckham">
+<meta name="theme-color" content="#f5f1ea">
+<title>Beckham tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Zilla+Slab:wght@600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<script>
+/* ======= SETUP (optional) =======
+   Paste your Supabase Project URL and anon/publishable key between the quotes
+   so the app is ready on every phone with no setup screen.
+   If left empty, the app asks for them once on each phone. */
+const SUPABASE_URL = "https://gkodnleadambjyitfyqu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3kDzk7390t4WLo-IG60NJg_BjNGbpnD";
+</script>
+<style>
+:root{color-scheme:light dark;
+  /* Nursery palette: cream walls, sage wainscoting, walnut letters, oak furniture, blush blanket */
+  --bg:light-dark(#f5f1ea,#1d1814);--card:light-dark(#fffdf8,#2a231d);--ink:light-dark(#3a2c22,#f1e8dc);
+  --soft:light-dark(#7c6d5f,#b6a792);--line:light-dark(#e7ded1,#40362d);
+  --sage:#8fa58a;--sagewall:light-dark(#b3c2ac,#4f5f4c);
+  --blue:light-dark(#7a5136,#c99872);           /* primary = walnut */
+  --teal:#7f9bae;--brown:#8b5a3c;--amber:#c9a14a;--red:#bf5545;--violet:#b59d82;--pink:#d4939a;
+  --navy:#5f6c84;--green:#6f8a6b;--plum:#a07b8b;--slate:#7f8b8c;--caramel:#b37c4e;--moss:#8a8758;
+  --tree:light-dark(rgba(94,92,78,.16),rgba(214,200,176,.07))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--trees:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='96' fill='none' stroke='%237a7666' stroke-opacity='.32' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M20 8v30M20 14l-6 6M20 14l6 6M20 22l-7 7M20 22l7 7M20 30l-8 7M20 30l8 7'/%3E%3Cpath d='M64 52v28M64 58l-5 5M64 58l5 5M64 65l-6 6M64 65l6 6M64 72l-7 6M64 72l7 6'/%3E%3Cpath d='M66 10v18M66 14l-4 4M66 14l4 4M66 20l-5 5M66 20l5 5'/%3E%3Cpath d='M18 60v18M18 64l-4 4M18 64l4 4M18 70l-5 5M18 70l5 5'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--trees:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='96' fill='none' stroke='%23d8c8ae' stroke-opacity='.09' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M20 8v30M20 14l-6 6M20 14l6 6M20 22l-7 7M20 22l7 7M20 30l-8 7M20 30l8 7'/%3E%3Cpath d='M64 52v28M64 58l-5 5M64 58l5 5M64 65l-6 6M64 65l6 6M64 72l-7 6M64 72l7 6'/%3E%3Cpath d='M66 10v18M66 14l-4 4M66 14l4 4M66 20l-5 5M66 20l5 5'/%3E%3Cpath d='M18 60v18M18 64l-4 4M18 64l4 4M18 70l-5 5M18 70l5 5'/%3E%3C/svg%3E")}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.45 Nunito,system-ui,-apple-system,sans-serif;overflow-x:clip;background-image:var(--trees);background-size:86px 96px;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(84px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+textarea{min-height:96px;resize:vertical}
+h1,h2,h3{margin:0;line-height:1.1;font-family:"Zilla Slab",Georgia,serif;font-weight:700}
+h2{font-size:24px}h3{font-size:20px}
+.card{box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(58,44,34,.35)}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px}
+.card h3{margin-bottom:6px}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.hidden{display:none!important}
+.hot{color:var(--red);font-weight:800}
+.warm{color:var(--amber);font-weight:800}
+.btn{background:var(--blue);color:light-dark(#fffaf2,#22190f);font-weight:800;border-radius:14px;padding:14px 18px;min-height:48px;width:100%}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.btn.danger{background:transparent;color:var(--red);border:2px solid var(--red)}
+.btn.small{width:auto;min-height:40px;padding:8px 14px;font-size:15px}
+.scroll{overflow-x:auto}
+.scrollbox{max-height:360px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.del{width:44px;height:44px;border-radius:12px;background:transparent;color:var(--soft);font-size:20px;flex:none}
+.del.arm{background:var(--red);color:#fff;font-size:13px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 12px;margin:0 -16px 14px;padding:18px 16px 0;
+  background:var(--bg) var(--trees);background-size:86px 96px;border-radius:0 0 26px 26px;overflow:hidden;position:relative}
+header::after{content:"";grid-column:1/-1;height:34px;margin:10px -16px 0;background:var(--sagewall);
+  background-image:linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(255,255,255,.28) 0 25%,transparent 0);background-size:25% 100%;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
+header>div{display:contents}
+header .who{grid-column:2;grid-row:1}
+header h1{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:44px;letter-spacing:.04em;line-height:1;color:#8b5a3c;
+  text-shadow:0 2px 0 #6e4329,0 4px 8px rgba(80,50,30,.25);-webkit-text-stroke:1px #6e4329}
+header h1 .mid{display:block;font-family:Yellowtail,cursive;font-weight:400;letter-spacing:0;font-size:34px;margin:-4px 0 0 46%;-webkit-text-stroke:0;text-shadow:0 2px 0 #6e4329}
+.who{flex:none;white-space:nowrap;background:var(--card);box-shadow:0 1px 0 var(--line);border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px}
+.age{grid-column:1/-1;position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;margin-top:4px}
+.agebtn{white-space:nowrap;background:none;padding:6px 0;min-height:40px;font-weight:700;font-size:17px;color:var(--blue);text-align:left}
+.agebtn .unit{display:inline-block;margin-left:8px;font-size:12px;color:var(--soft);background:var(--card);border-radius:999px;padding:3px 9px}
+.bdedit{background:none;width:40px;height:40px;color:var(--soft);display:grid;place-items:center}
+.bdedit svg{width:18px;height:18px}
+</style>
+<main>
+<header>
+  <div>
+    <h1>BECKHAM<span class="mid">Kohl</span></h1>
+    <div class="age">
+      <button class="agebtn" id="ageBtn" aria-label="Age, tap to switch weeks, months or years">Add birthday</button>
+      <button class="bdedit" data-do="openBirthday" aria-label="Edit birthday">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
+    </div>
+  </div>
+  <button class="who" id="whoBtn" aria-label="Switch who is logging">…</button>
+</header>
+
+<!-- ======================= LOG TAB ======================= -->
+<section id="tab-log">
+<style>
+.status{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.status b{font-size:22px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.tile{border-radius:22px;padding:16px 14px;min-height:100px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;text-align:left;color:#fff;font-weight:800;font-size:19px;position:relative}
+.tile small{display:block;font-weight:700;font-size:13px;opacity:.92}
+.tile svg{width:30px;height:30px}
+.tile:active{transform:scale(.97)}
+.wide{grid-column:1/-1}
+.t-bottle{background:var(--green);min-height:112px}
+.t-wet{background:var(--teal)}.t-poop{background:var(--brown)}
+.t-both{background:linear-gradient(135deg,var(--teal) 0 50%,var(--brown) 50%);min-height:80px}
+.tile{box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.t-sleep{background:var(--navy)}.t-tummy{background:var(--moss)}
+.t-vitd{background:var(--amber);color:#2e2210}.t-med{background:var(--plum)}
+.t-spit{background:var(--violet)}.t-temp{background:var(--red)}
+.t-weight{background:var(--pink)}.t-length{background:var(--caramel)}.t-head{background:var(--slate);min-height:80px}
+.tile.running{outline:4px solid #fff;outline-offset:-8px}
+.tile.running::after{content:"";position:absolute;top:14px;right:14px;width:12px;height:12px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.tile .chk{position:absolute;top:12px;right:14px;font-size:13px;background:rgba(0,0,0,.18);border-radius:999px;padding:3px 9px}
+.recent ul{list-style:none;margin:8px 0 0;padding:0}
+.recent li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.recent li:first-child{border-top:0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.recent .what{flex:1}
+.recent .when{color:var(--soft);font-size:14px;text-align:right}
+</style>
+  <div class="card status" id="statusLine"><span class="muted">Loading…</span></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card recent">
+    <h3>Today</h3>
+    <ul id="recentList"><li class="muted">Nothing logged yet today.</li></ul>
+  </div>
+</section>
+
+<!-- ======================= SUMMARY TAB ======================= -->
+<section id="tab-sum" class="hidden">
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--bg);border-radius:16px;padding:12px}
+.stat b{display:block;font-size:26px;line-height:1.15}
+.stat span{font-size:13px;color:var(--soft)}
+.stat.hot b{color:var(--red)}.stat.warm b{color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:9px 15px;min-height:44px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.chart{width:100%;height:200px;display:block}
+.chart text{font:12px Nunito,system-ui,sans-serif;fill:var(--soft)}
+.day{padding:10px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:0}
+.day b{display:block}
+.day .facts{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--soft)}
+.day .facts span b{display:inline;color:var(--ink)}
+</style>
+  <div class="card">
+    <h2>Today</h2>
+    <div class="muted" id="sinceLine"></div>
+    <div class="stats" id="todayStats"></div>
+  </div>
+  <div class="card">
+    <h3>Growth</h3>
+    <div class="chips" data-group="growth">
+      <button class="chip" aria-pressed="true" data-v="weight" data-do="growthTab">Weight</button>
+      <button class="chip" aria-pressed="false" data-v="length" data-do="growthTab">Length</button>
+      <button class="chip" aria-pressed="false" data-v="head" data-do="growthTab">Head</button>
+    </div>
+    <svg class="chart" id="growthChart" role="img" aria-label="Growth chart"></svg>
+    <div id="growthList" class="muted scrollbox" style="margin-top:8px;max-height:220px"></div>
+  </div>
+  <div class="card">
+    <h3>Daily history</h3>
+    <div class="muted small" id="daysCount"></div>
+    <div class="scrollbox" id="daysList"><span class="muted">Loading…</span></div>
+  </div>
+  <div class="card">
+    <h3>Temperatures</h3>
+    <div id="tempList" class="muted scrollbox">No temperatures yet.</div>
+  </div>
+  <button class="btn ghost" data-do="copyDoctor">Copy last 7 days for the doctor</button>
+</section>
+
+<!-- ======================= HEALTH TAB ======================= -->
+<section id="tab-health" class="hidden">
+  <div class="card">
+    <h3>Questions for the next visit</h3>
+    <p class="muted small" style="margin:0 0 8px">Shared between both phones. Jot things down as you think of them.</p>
+    <textarea id="questionsIn" placeholder="e.g. Is this much spit-up normal?"></textarea>
+    <button class="btn small" data-do="saveQuestions" style="margin-top:8px">Save questions</button>
+  </div>
+  <div class="card">
+    <div class="headrow"><h3>Doctor visits</h3><button class="btn small" data-do="openVisit">+ Add visit</button></div>
+    <div id="visitList" class="muted scrollbox">No visits yet.</div>
+  </div>
+  <div class="card">
+    <div class="headrow"><h3>Vaccines</h3><button class="btn small" data-do="openVaccine">+ Add</button></div>
+    <div id="vaccineList" class="muted scrollbox">No vaccines logged yet.</div>
+  </div>
+  <div class="card">
+    <h3>Vitamin D &amp; medicine</h3>
+    <div id="medList" class="muted scrollbox">Nothing logged yet.</div>
+  </div>
+</section>
+
+<!-- ======================= MILESTONES TAB ======================= -->
+<section id="tab-miles" class="hidden">
+<style>
+.ms-age{border-top:1px solid var(--line)}
+.ms-age:first-of-type{border-top:0}
+.ms-age>button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;padding:14px 0;min-height:52px;font-weight:800;font-size:17px;text-align:left}
+.ms-age>button .muted{font-weight:700;font-size:14px}
+.ms-age .now{background:var(--green);color:#fff;border-radius:999px;font-size:12px;padding:2px 8px;margin-left:8px}
+.ms-cat{font-size:13px;font-weight:800;color:var(--soft);margin:10px 0 4px}
+.ms{display:flex;gap:12px;align-items:flex-start;width:100%;background:none;text-align:left;padding:9px 0;min-height:44px}
+.ms .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;color:#fff;margin-top:1px}
+.ms.done .box{background:var(--green);border-color:var(--green)}
+.ms .t{flex:1}
+.ms .d{display:block;font-size:13px;color:var(--soft)}
+.bar{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--green)}
+</style>
+  <div class="card">
+    <h3>Development checklist</h3>
+    <p class="muted small" style="margin:0 0 4px">From the CDC's "Learn the Signs. Act Early." list. Most children do these by each age. Every baby grows at his own pace, so bring any concerns to Beckham's doctor.</p>
+    <div id="devList"></div>
+  </div>
+  <div class="card">
+    <div class="headrow"><h3>Firsts</h3><button class="btn small" data-do="openCustomFirst">+ Add a first</button></div>
+    <div id="firstList"></div>
+  </div>
+</section>
+</main>
+
+<!-- ======================= BOTTOM TABS ======================= -->
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);box-shadow:0 -6px 18px -14px rgba(58,44,34,.5);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{background:none;padding:12px 0;min-height:60px;font-weight:800;font-size:15px;color:var(--soft)}
+nav button[aria-selected=true]{color:var(--blue);box-shadow:inset 0 3px 0 var(--sage)}
+</style>
+<nav role="tablist">
+  <button role="tab" data-tab="log" aria-selected="true">Log</button>
+  <button role="tab" data-tab="sum" aria-selected="false">Summary</button>
+  <button role="tab" data-tab="health" aria-selected="false">Health</button>
+  <button role="tab" data-tab="miles" aria-selected="false">Milestones</button>
+</nav>
+
+<!-- ======================= SHEET / OVERLAYS / TOAST ======================= -->
+<style>
+.overlay{position:fixed;inset:0;background:rgba(40,28,18,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{background:var(--card);width:100%;max-width:640px;border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.sheet h2{font-size:23px;margin-bottom:12px}
+.ozgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ozgrid button{background:var(--green);color:#fff;font-weight:800;font-size:22px;border-radius:16px;min-height:64px}
+.lbl{font-weight:700;font-size:14px;color:var(--soft);margin-top:6px}
+.big3{display:grid;gap:10px}
+.big3 button{color:#fff;font-weight:800;font-size:19px;border-radius:16px;min-height:58px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.warn{background:var(--red);color:#fff;border-radius:14px;padding:12px;font-weight:700;margin-bottom:14px}
+.warn.caution{background:var(--amber);color:#2e2210}
+.cancel{margin-top:10px}
+.gap{height:12px}
+.center{align-items:center}
+.center .sheet{border-radius:24px;margin:16px}
+.namepick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.namepick button{min-height:88px;border-radius:20px;font-size:24px;font-weight:800;color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:20;width:min(440px,calc(100% - 24px));font-weight:700}
+#toast button{background:var(--sage);color:#fff;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:800}
+</style>
+
+<div class="overlay hidden" id="sheetWrap"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<div class="overlay center hidden" id="whoWrap"><div class="sheet">
+  <h2>Who's using this phone?</h2>
+  <p class="muted" style="margin:0">Entries from this phone will be marked with this name. You can switch anytime from the top corner.</p>
+  <div class="namepick">
+    <button style="background:var(--pink)" data-who="Grace">Grace</button>
+    <button style="background:var(--green)" data-who="Josh">Josh</button>
+  </div>
+</div></div>
+
+<div class="overlay center hidden" id="setupWrap"><div class="sheet">
+  <h2>Connect to Supabase</h2>
+  <p class="muted" style="margin-top:0">One-time setup on this phone. In Supabase open Project Settings → API (or "Connect") and copy these two values.</p>
+  <div class="lbl">Project URL</div>
+  <input id="cfgUrl" type="url" placeholder="https://xxxx.supabase.co" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div class="lbl" style="margin-top:12px">anon public / publishable key</div>
+  <input id="cfgKey" type="text" placeholder="eyJ… or sb_publishable_…" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div id="cfgErr" class="warn hidden" style="margin-top:12px"></div>
+  <button class="btn" id="cfgSave" style="margin-top:14px">Connect</button>
+</div></div>
+
+<div id="toast" class="hidden" role="status"><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch {} }
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===================== DATA: CDC milestones & firsts ===================== */
+const DEV = [
+  [2, [
+    ['Social','Calms down when spoken to or picked up'],['Social','Looks at your face'],['Social','Seems happy to see you when you walk up to him'],['Social','Smiles when you talk to or smile at him'],
+    ['Language','Makes sounds other than crying'],['Language','Reacts to loud sounds'],
+    ['Thinking','Watches you as you move'],['Thinking','Looks at a toy for several seconds'],
+    ['Movement','Holds head up when on tummy'],['Movement','Moves both arms and both legs'],['Movement','Opens hands briefly']]],
+  [4, [
+    ['Social','Smiles on his own to get your attention'],['Social','Chuckles when you try to make him laugh'],['Social','Looks at you, moves, or makes sounds to get or keep your attention'],
+    ['Language','Coos ("oooo", "aahh")'],['Language','Makes sounds back when you talk to him'],['Language','Turns head toward the sound of your voice'],
+    ['Thinking','If hungry, opens mouth when he sees breast or bottle'],['Thinking','Looks at his hands with interest'],
+    ['Movement','Holds head steady without support when you hold him'],['Movement','Holds a toy when you put it in his hand'],['Movement','Uses his arm to swing at toys'],['Movement','Brings hands to mouth'],['Movement','Pushes up onto elbows/forearms when on tummy']]],
+  [6, [
+    ['Social','Knows familiar people'],['Social','Likes to look at himself in a mirror'],['Social','Laughs'],
+    ['Language','Takes turns making sounds with you'],['Language','Blows "raspberries"'],['Language','Makes squealing noises'],
+    ['Thinking','Puts things in his mouth to explore them'],['Thinking','Reaches to grab a toy he wants'],['Thinking','Closes lips to show he doesn\'t want more food'],
+    ['Movement','Rolls from tummy to back'],['Movement','Pushes up with straight arms when on tummy'],['Movement','Leans on hands to support himself when sitting']]],
+  [9, [
+    ['Social','Is shy, clingy, or fearful around strangers'],['Social','Shows several facial expressions (happy, sad, angry, surprised)'],['Social','Looks when you call his name'],['Social','Reacts when you leave (looks, reaches for you, or cries)'],['Social','Smiles or laughs when you play peek-a-boo'],
+    ['Language','Makes lots of different sounds like "mamamama" and "babababa"'],['Language','Lifts arms up to be picked up'],
+    ['Thinking','Looks for objects when dropped out of sight'],['Thinking','Bangs two things together'],
+    ['Movement','Gets to a sitting position by himself'],['Movement','Moves things from one hand to the other'],['Movement','Uses fingers to "rake" food toward himself'],['Movement','Sits without support']]],
+  [12, [
+    ['Social','Plays games with you, like pat-a-cake'],
+    ['Language','Waves "bye-bye"'],['Language','Calls a parent "mama," "dada," or another special name'],['Language','Understands "no" (pauses or stops when you say it)'],
+    ['Thinking','Puts something in a container, like a block in a cup'],['Thinking','Looks for things he sees you hide'],
+    ['Movement','Pulls up to stand'],['Movement','Walks, holding on to furniture'],['Movement','Drinks from a cup without a lid, as you hold it'],['Movement','Picks things up between thumb and pointer finger']]],
+  [15, [
+    ['Social','Copies other children while playing'],['Social','Shows you an object he likes'],['Social','Claps when excited'],['Social','Hugs a stuffed doll or other toy'],['Social','Shows you affection (hugs, cuddles, or kisses)'],
+    ['Language','Tries to say one or two words besides "mama" or "dada"'],['Language','Looks at a familiar object when you name it'],['Language','Follows directions given with a gesture and words'],['Language','Points to ask for something or to get help'],
+    ['Thinking','Tries to use things the right way, like a phone, cup, or book'],['Thinking','Stacks at least two small objects, like blocks'],
+    ['Movement','Takes a few steps on his own'],['Movement','Uses fingers to feed himself some food']]],
+  [18, [
+    ['Social','Moves away from you, but looks to make sure you\'re close by'],['Social','Points to show you something interesting'],['Social','Puts hands out for you to wash them'],['Social','Looks at a few pages in a book with you'],['Social','Helps you dress him (pushes arm through sleeve, lifts foot)'],
+    ['Language','Tries to say three or more words besides "mama" or "dada"'],['Language','Follows one-step directions without gestures'],
+    ['Thinking','Copies you doing chores, like sweeping'],['Thinking','Plays with toys in a simple way, like pushing a toy car'],
+    ['Movement','Walks without holding on to anyone or anything'],['Movement','Scribbles'],['Movement','Drinks from a cup without a lid (may spill sometimes)'],['Movement','Feeds himself with his fingers'],['Movement','Tries to use a spoon'],['Movement','Climbs on and off a couch or chair without help']]],
+  [24, [
+    ['Social','Notices when others are hurt or upset'],['Social','Looks at your face to see how to react in a new situation'],
+    ['Language','Points to things in a book when you ask'],['Language','Says at least two words together, like "More milk"'],['Language','Points to at least two body parts when asked'],['Language','Uses more gestures than waving and pointing (blowing a kiss, nodding yes)'],
+    ['Thinking','Holds something in one hand while using the other'],['Thinking','Tries to use switches, knobs, or buttons on a toy'],['Thinking','Plays with more than one toy at the same time'],
+    ['Movement','Kicks a ball'],['Movement','Runs'],['Movement','Walks (not climbs) up a few stairs, with or without help'],['Movement','Eats with a spoon']]]
+];
+const CAT_NAMES = { Social:'Social / emotional', Language:'Language / communication', Thinking:'Learning / thinking', Movement:'Movement / physical' };
+const ageLabel = m => m < 12 ? m + ' months' : m === 12 ? '1 year' : m === 24 ? '2 years' : m + ' months';
+const FIRSTS = [
+  ['first-bath','First bath'],['first-cord','Umbilical cord fell off'],['first-smile','First real smile'],['first-outing','First trip outside'],
+  ['first-laugh','First laugh'],['first-night','Slept through the night'],['first-roll','First time rolling over'],['first-tooth','First tooth'],
+  ['first-food','First solid food'],['first-sit','First time sitting up'],['first-crawl','First crawl'],['first-word','First word'],
+  ['first-steps','First steps'],['first-haircut','First haircut'],['first-holiday','First holiday'],['first-birthday','First birthday']
+];
+const VACCINES = ['Hep B','DTaP','Hib','Polio (IPV)','Pneumococcal (PCV)','Rotavirus','RSV antibody','Flu','COVID-19','MMR','Chickenpox','Hep A'];
+const MEDS = ['Tylenol (acetaminophen)','Motrin/Advil (ibuprofen)','Gas drops','Gripe water','Prescription'];
+
+/* ===================== config & API ===================== */
+let cfg = { url: SUPABASE_URL.trim(), key: SUPABASE_KEY.trim() };
+if (!cfg.url || !cfg.key) { try { const s = JSON.parse(store.get('bk_cfg') || 'null'); if (s) cfg = s; } catch {} }
+let who = store.get('bk_who');
+
+function headers(extra){
+  const h = { apikey: cfg.key, 'Content-Type': 'application/json', ...extra };
+  if (cfg.key.startsWith('eyJ')) h.Authorization = 'Bearer ' + cfg.key; // legacy anon key
+  return h;
+}
+async function api(path, opts = {}){
+  const r = await fetch(cfg.url.replace(/\/+$/,'') + '/rest/v1/' + path, { ...opts, headers: headers(opts.headers) });
+  if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m = j.message || j.hint || m; } catch {} throw new Error(m); }
+  if (r.status === 204) return null;
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+const del = (table, id) => api(table + '?id=eq.' + encodeURIComponent(id), { method:'DELETE' });
+
+/* ===================== helpers ===================== */
+const COLORS = { bottle:'var(--blue)', wet:'var(--teal)', poop:'var(--brown)', spitup:'var(--violet)', temp:'var(--red)', weight:'var(--pink)', length:'var(--caramel)',
+  head:'var(--slate)', vitd:'var(--amber)', med:'var(--plum)', sleep:'var(--navy)', tummy:'var(--moss)' };
+const tfmt = d => new Date(d).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+const dfmt = d => new Date(d).toLocaleDateString([], { month:'numeric', day:'numeric', year:'2-digit' });
+const parseDay = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const dayLbl = s => parseDay(s).toLocaleDateString([], { weekday:'short', month:'numeric', day:'numeric' });
+const startOfToday = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const localDay = d => { const x = new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
+const lbOz = oz => { const l = Math.floor(oz/16), o = Math.round((oz - l*16)*10)/10; return l + ' lb ' + o + ' oz'; };
+const dur = min => { min = Math.max(0, Math.round(min)); const h = Math.floor(min/60), m = min % 60; return h ? h + 'h ' + m + 'm' : m + 'm'; };
+const minsBetween = (a, b) => (new Date(b) - new Date(a)) / 60000;
+function ago(d){
+  const m = Math.floor((Date.now() - new Date(d)) / 60000);
+  return m < 1 ? 'just now' : dur(m) + ' ago';
+}
+function describe(e){
+  switch (e.type){
+    case 'bottle': return 'Bottle · ' + (+e.oz) + ' oz';
+    case 'wet': return 'Wet diaper';
+    case 'poop': return 'Poopy diaper' + (e.detail ? ' · ' + e.detail : '');
+    case 'spitup': return e.detail === 'Vomit' ? 'Vomit' : 'Spit-up' + (e.detail ? ' · ' + e.detail.toLowerCase() : '');
+    case 'temp': return 'Temp · ' + (+e.temp_f).toFixed(1) + '°F' + (e.detail ? ' (' + e.detail.toLowerCase() + ')' : '');
+    case 'weight': return 'Weight · ' + lbOz(+e.weight_oz);
+    case 'length': return 'Length · ' + (+e.length_in) + ' in';
+    case 'head': return 'Head · ' + (+e.head_in) + ' in';
+    case 'vitd': return 'Vitamin D';
+    case 'med': return 'Medicine · ' + (e.detail || '') + (e.amount ? ', ' + e.amount : '');
+    case 'sleep': return e.end_at ? 'Sleep · ' + dur(minsBetween(e.logged_at, e.end_at)) : 'Sleeping now';
+    case 'tummy': return e.end_at ? 'Tummy time · ' + dur(minsBetween(e.logged_at, e.end_at)) : 'Tummy time now';
+  }
+  return e.type;
+}
+
+/* ===================== state ===================== */
+const S = { today:[], lastBottle:null, days:[], temps:[], growth:[], running:{}, profile:{}, miles:{}, visits:[], vaccines:[], meds:[] };
+let birthday = null, growthTab = 'weight';
+
+/* ===================== age ===================== */
+const UNITS = ['weeks','months','years'];
+let ageUnit = UNITS.includes(store.get('bk_ageunit')) ? store.get('bk_ageunit') : 'weeks';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+function ageAt(when){
+  if (!birthday) return null;
+  const [y, m, d] = birthday.split('-').map(Number);
+  const born = new Date(y, m-1, d), at = new Date(when); at.setHours(0,0,0,0);
+  let months = (at.getFullYear() - y)*12 + (at.getMonth() - (m-1));
+  if (at.getDate() < d) months--;
+  const anchor = new Date(y, m-1 + months, d);
+  if (anchor.getDate() !== d) anchor.setDate(0); // birthday on the 29th–31st
+  return { days: Math.round((at - born) / 864e5), months, restDays: Math.round((at - anchor) / 864e5) };
+}
+function ageText(unit){
+  const a = ageAt(new Date());
+  if (!a) return '';
+  if (a.days < 0) return 'Not born yet';
+  if (unit === 'weeks') { const w = Math.floor(a.days/7), r = a.days % 7; return plural(w,'week') + (r || !w ? ', ' + plural(r,'day') : ''); }
+  if (unit === 'months') return plural(a.months,'month') + (a.restDays || !a.months ? ', ' + plural(a.restDays,'day') : '');
+  return plural(Math.floor(a.months/12),'year') + ', ' + plural(a.months % 12,'month');
+}
+function renderAge(){
+  const b = $('ageBtn');
+  if (!birthday) { b.textContent = 'Add birthday'; return; }
+  b.innerHTML = esc(ageText(ageUnit)) + ' old<span class="unit">' + ageUnit + ' ⇄</span>';
+}
+
+/* ===================== fever by age =====================
+   AAP / Mayo Clinic / Texas Children's guidance:
+   under 3 months: 100.4°F+ call right away (under 1 month: ER)
+   3–6 months: call at 102°F+, or any fever if he seems sick
+   over 6 months: call at 103°F+, or a fever lasting more than a day */
+const FEVER = 100.4;
+function feverInfo(temp, when){
+  temp = +temp;
+  if (!(temp >= FEVER)) return { level:'ok' };
+  const a = ageAt(when || new Date());
+  if (!a || a.months < 3) {
+    const msg = a && a.days < 29
+      ? 'Under 1 month old: 100.4°F or higher. Go to the ER or call his doctor right away.'
+      : (a ? 'Under 3 months old: ' : '') + '100.4°F or higher. Call Beckham\'s doctor right away.' + (a ? '' : ' (Add his birthday so warnings match his age.)');
+    return { level:'call', msg };
+  }
+  if (a.months < 6) return temp >= 102
+    ? { level:'call', msg:'3 to 6 months old: 102°F or higher. Call Beckham\'s doctor.' }
+    : { level:'fever', msg:'This is a fever. At 3 to 6 months, call his doctor if he seems sick or it reaches 102°F.' };
+  return temp >= 103
+    ? { level:'call', msg:'Over 6 months old: 103°F or higher. Call Beckham\'s doctor.' }
+    : { level:'fever', msg:'This is a fever. Call his doctor if it reaches 103°F, lasts more than a day, or he seems sick.' };
+}
+const tempCls = (t, when) => ({ call:'hot', fever:'warm', ok:'' })[feverInfo(t, when).level];
+
+/* ===================== toast ===================== */
+let toastTimer, undoFn = null;
+function toast(msg, undo){
+  $('toastMsg').textContent = msg;
+  undoFn = undo || null;
+  $('toastUndo').classList.toggle('hidden', !undoFn);
+  $('toast').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 6000);
+}
+$('toastUndo').addEventListener('click', async () => {
+  const f = undoFn; undoFn = null;
+  $('toast').classList.add('hidden');
+  try { await f(); toast('Undone'); } catch (e) { toast('Could not undo: ' + e.message); }
+  refresh();
+});
+
+/* ===================== saving ===================== */
+function needWho(){ if (!who) { showWho(); return true; } return false; }
+async function save(rows, when){
+  if (needWho()) return;
+  rows = rows.map(r => ({ logged_at: (when || new Date()).toISOString(), ...r, logged_by: who }));
+  try {
+    const out = await api('entries', { method:'POST', headers:{ Prefer:'return=representation' }, body: JSON.stringify(rows) });
+    closeSheet();
+    toast('Saved: ' + out.map(describe).join(' + '), async () => { for (const r of out) await del('entries', r.id); });
+    refresh();
+  } catch (e) { toast('Not saved: ' + e.message + '. Check your connection.'); }
+}
+async function insert(table, rows, msg){
+  if (needWho()) return null;
+  rows = (Array.isArray(rows) ? rows : [rows]).map(r => ({ ...r, logged_by: who }));
+  try {
+    const out = await api(table, { method:'POST', headers:{ Prefer:'return=representation' }, body: JSON.stringify(rows) });
+    closeSheet(); toast(msg); refresh(); return out;
+  } catch (e) { toast('Not saved: ' + e.message); return null; }
+}
+
+/* ===================== sheets ===================== */
+function openSheet(html){ $('sheet').innerHTML = html; $('sheetWrap').classList.remove('hidden'); }
+function closeSheet(){ $('sheetWrap').classList.add('hidden'); $('sheet').innerHTML = ''; }
+$('sheetWrap').addEventListener('click', e => { if (e.target.id === 'sheetWrap') closeSheet(); });
+const cancelBtn = '<button class="btn ghost cancel" data-do="close">Cancel</button>';
+const chips = (name, list, multi) => '<div class="chips" data-group="'+name+'"'+(multi ? ' data-multi' : '')+'>' +
+  list.map(c => '<button class="chip" aria-pressed="false" data-v="'+esc(c)+'">'+esc(c)+'</button>').join('') + '</div>';
+const picked = name => { const b = $('sheet').querySelector('[data-group="'+name+'"] [aria-pressed=true]'); return b ? b.dataset.v : ''; };
+const pickedAll = name => [...$('sheet').querySelectorAll('[data-group="'+name+'"] [aria-pressed=true]')].map(b => b.dataset.v);
+const val = id => ($(id)?.value || '').trim();
+const num = id => parseFloat(val(id));
+const today = () => localDay(new Date());
+const dateField = (id, label, v) => '<div class="lbl">'+label+'</div><input id="'+id+'" type="date" max="'+today()+'" value="'+esc(v || today())+'">';
+const atNoon = s => { const d = parseDay(s); d.setHours(12); return d; };
+
+const SHEETS = {
+  bottle: () => openSheet('<h2>Bottle: how many oz?</h2><div class="ozgrid">' +
+    Array.from({length:12}, (_, i) => '<button data-do="bottleOz" data-oz="'+(i+1)+'">'+(i+1)+'</button>').join('') + '</div>' + cancelBtn),
+  poop: both => openSheet('<h2>'+(both ? 'Wet + poopy' : 'Poopy diaper')+'</h2>' +
+    '<div class="lbl">Color (optional)</div>' + chips('color', ['Yellow','Green','Brown','Black','Red','Pale/white']) +
+    '<div class="lbl">Texture (optional)</div>' + chips('texture', ['Seedy','Runny','Pasty','Firm']) +
+    '<button class="btn" data-do="savePoop" data-both="'+(both?1:0)+'">Save</button>' + cancelBtn),
+  spitup: () => openSheet('<h2>Spit-up or vomit</h2><div class="big3">' +
+    ['Small','Large','Vomit'].map(s => '<button style="background:var(--violet)" data-do="saveSpit" data-v="'+s+'">'+(s === 'Vomit' ? 'Vomit (forceful)' : s + ' spit-up')+'</button>').join('') + '</div>' + cancelBtn),
+  temp: () => openSheet('<h2>Temperature</h2><div class="lbl">Reading (°F)</div>' +
+    '<input id="tempIn" type="number" inputmode="decimal" step="0.1" min="90" max="110" placeholder="98.6">' +
+    '<div class="lbl" style="margin-top:12px">How it was taken (optional)</div>' +
+    chips('method', (ageAt(new Date())?.months ?? 0) >= 6 ? ['Rectal','Forehead','Armpit','Ear'] : ['Rectal','Forehead','Armpit']) +
+    '<div id="feverWarn" class="warn hidden"></div>' +
+    '<p class="muted small" style="margin:0 0 14px">Rectal is most accurate for babies. Call his doctor anytime he seems very sick, whatever the number.</p>' +
+    '<button class="btn" data-do="saveTemp">Save</button>' + cancelBtn),
+  weight: () => openSheet('<h2>Weight</h2><div class="two"><div><div class="lbl">Pounds</div><input id="wLb" type="number" inputmode="numeric" min="1" max="50" placeholder="8"></div>' +
+    '<div><div class="lbl">Ounces</div><input id="wOz" type="number" inputmode="decimal" step="0.1" min="0" max="15.9" placeholder="4"></div></div>' +
+    '<button class="btn" data-do="saveWeight">Save</button>' + cancelBtn),
+  length: () => openSheet('<h2>Length / height</h2><div class="lbl">Inches</div>' +
+    '<input id="lenIn" type="number" inputmode="decimal" step="0.25" min="10" max="60" placeholder="21.5">' +
+    '<p class="muted small" style="margin:10px 0 14px">Use decimals for partial inches, like 21.5 or 21.25.</p>' +
+    '<button class="btn" data-do="saveLength">Save</button>' + cancelBtn),
+  head: () => openSheet('<h2>Head circumference</h2><div class="lbl">Inches</div>' +
+    '<input id="headIn" type="number" inputmode="decimal" step="0.25" min="8" max="30" placeholder="14.5">' +
+    '<p class="muted small" style="margin:10px 0 14px">Usually measured at checkups, around the widest part of his head.</p>' +
+    '<button class="btn" data-do="saveHead">Save</button>' + cancelBtn),
+  med: () => openSheet('<h2>Medicine</h2><div class="lbl">What was given</div>' + chips('medname', MEDS) +
+    '<input id="medOther" type="text" placeholder="Or type the name">' +
+    '<div class="lbl" style="margin-top:12px">Amount (optional)</div><input id="medAmt" type="text" placeholder="e.g. 1.25 mL">' +
+    '<p class="muted small" style="margin:10px 0 14px">Always use the dose on the label or from his doctor for his weight. Ask his doctor before giving any medicine under 3 months, and don\'t give ibuprofen under 6 months.</p>' +
+    '<button class="btn" data-do="saveMed">Save</button>' + cancelBtn),
+  timer: type => {
+    const r = S.running[type], name = type === 'sleep' ? 'Sleep' : 'Tummy time';
+    openSheet('<h2>'+name+' · ' + esc(dur(minsBetween(r.logged_at, new Date()))) + '</h2>' +
+      '<p class="muted" style="margin-top:0">Started at ' + esc(tfmt(r.logged_at)) + ' by ' + esc(r.logged_by) + '.</p>' +
+      '<button class="btn" style="background:'+COLORS[type]+'" data-do="stopTimer" data-type="'+type+'">'+(type === 'sleep' ? 'He woke up now' : 'Stop now')+'</button>' +
+      '<div class="gap"></div><div class="lbl">Forgot to tap? It ended at:</div>' +
+      '<div class="two"><input id="endTime" type="time"><button class="btn ghost" data-do="stopTimerAt" data-type="'+type+'">Save</button></div>' +
+      '<button class="btn danger" data-do="discardTimer" data-type="'+type+'">Discard this '+name.toLowerCase()+'</button>' + cancelBtn);
+  },
+  vitdAgain: () => {
+    const v = S.today.find(e => e.type === 'vitd');
+    openSheet('<h2>Vitamin D already given</h2><p>Given today at <b>' + esc(tfmt(v.logged_at)) + '</b> by ' + esc(v.logged_by) + '. Most babies get one dose a day.</p>' +
+      '<button class="btn ghost" data-do="saveVitd">Log another dose anyway</button>' + cancelBtn);
+  },
+  birthday: () => openSheet('<h2>Beckham\'s birthday</h2>' + dateField('bdIn', 'Date of birth', birthday || '') +
+    '<p class="muted" style="margin:10px 0 14px">Saved for both phones.</p>' +
+    '<button class="btn" data-do="saveBirthday">Save birthday</button>' + cancelBtn),
+  visit: () => openSheet('<h2>Doctor visit</h2>' + dateField('vDate', 'Date') +
+    '<div class="lbl" style="margin-top:12px">Type</div>' + chips('vkind', ['Checkup','Sick visit','Other']) +
+    '<div class="lbl">Measurements (optional, also added to Growth)</div>' +
+    '<div class="two"><div><div class="lbl">Weight lb</div><input id="vLb" type="number" inputmode="numeric" placeholder="10"></div><div><div class="lbl">oz</div><input id="vOz" type="number" inputmode="decimal" step="0.1" placeholder="4"></div></div>' +
+    '<div class="two"><div><div class="lbl">Length in</div><input id="vLen" type="number" inputmode="decimal" step="0.25" placeholder="22"></div><div><div class="lbl">Head in</div><input id="vHead" type="number" inputmode="decimal" step="0.25" placeholder="15"></div></div>' +
+    '<div class="lbl">Notes (what the doctor said)</div><textarea id="vNotes" placeholder="e.g. Growing well, next visit at 4 months"></textarea>' +
+    '<div class="gap"></div><button class="btn" data-do="saveVisit">Save visit</button>' + cancelBtn),
+  vaccine: () => openSheet('<h2>Vaccines given</h2>' + dateField('vacDate', 'Date') +
+    '<div class="lbl" style="margin-top:12px">Pick all that were given</div>' + chips('vac', VACCINES, true) +
+    '<input id="vacOther" type="text" placeholder="Other vaccine (optional)">' +
+    '<div class="lbl" style="margin-top:12px">Note (optional)</div><input id="vacNote" type="text" placeholder="e.g. Fussy that evening">' +
+    '<div class="gap"></div><button class="btn" data-do="saveVaccine">Save</button>' + cancelBtn),
+  milestone: (key, kind, title) => {
+    const m = S.miles[key];
+    openSheet('<h2>' + esc(title) + '</h2>' + dateField('msDate', 'Date', m?.done_on) +
+      '<div class="lbl" style="margin-top:12px">Note (optional)</div><input id="msNote" type="text" value="' + esc(m?.note || '') + '" placeholder="A little memory of the moment">' +
+      (m ? '<p class="muted small">Marked by ' + esc(m.logged_by) + '.</p>' : '<div class="gap"></div>') +
+      '<button class="btn" data-do="saveMilestone" data-key="'+esc(key)+'" data-kind="'+kind+'" data-title="'+esc(title)+'">' + (m ? 'Save changes' : 'Mark as done') + '</button>' +
+      (m ? '<div class="gap"></div><button class="btn danger" data-do="unmarkMilestone" data-key="'+esc(key)+'">' + (kind === 'custom' ? 'Delete' : 'Unmark') + '</button>' : '') + cancelBtn);
+  },
+  customFirst: () => openSheet('<h2>Add a first</h2><div class="lbl">What happened?</div><input id="cfTitle" type="text" placeholder="e.g. First trip to the beach">' +
+    '<div class="gap"></div>' + dateField('cfDate', 'Date') + '<div class="lbl" style="margin-top:12px">Note (optional)</div><input id="cfNote" type="text">' +
+    '<div class="gap"></div><button class="btn" data-do="saveCustomFirst">Save</button>' + cancelBtn)
+};
+
+/* ===================== actions (every button with data-do) ===================== */
+const A = {
+  close: closeSheet,
+  tile: b => {
+    const t = b.dataset.t;
+    if (t === 'wet') return save([{ type:'wet' }]);
+    if (t === 'both') return SHEETS.poop(true);
+    if (t === 'sleep' || t === 'tummy') return S.running[t] ? SHEETS.timer(t) : startTimer(t);
+    if (t === 'vitd') return S.today.some(e => e.type === 'vitd') ? SHEETS.vitdAgain() : save([{ type:'vitd' }]);
+    SHEETS[t]();
+  },
+  bottleOz: b => save([{ type:'bottle', oz: +b.dataset.oz }]),
+  saveSpit: b => save([{ type:'spitup', detail: b.dataset.v }]),
+  savePoop: b => {
+    const detail = [picked('color'), picked('texture')].filter(Boolean).join(', ') || null;
+    const rows = [{ type:'poop', detail }];
+    if (b.dataset.both === '1') rows.unshift({ type:'wet' });
+    save(rows);
+  },
+  saveTemp: () => {
+    const v = num('tempIn');
+    if (!(v >= 90 && v <= 110)) return toast('Enter a temperature between 90 and 110°F');
+    save([{ type:'temp', temp_f: Math.round(v*10)/10, detail: picked('method') || null }]);
+  },
+  saveWeight: () => {
+    const lb = num('wLb') || 0, oz = num('wOz') || 0, total = lb*16 + oz;
+    if (!(total >= 16 && total <= 800) || oz >= 16) return toast('Check the pounds and ounces');
+    save([{ type:'weight', weight_oz: Math.round(total*10)/10 }]);
+  },
+  saveLength: () => {
+    const v = num('lenIn');
+    if (!(v >= 10 && v <= 60)) return toast('Enter a length between 10 and 60 inches');
+    save([{ type:'length', length_in: Math.round(v*100)/100 }]);
+  },
+  saveHead: () => {
+    const v = num('headIn');
+    if (!(v >= 8 && v <= 30)) return toast('Enter a head size between 8 and 30 inches');
+    save([{ type:'head', head_in: Math.round(v*100)/100 }]);
+  },
+  saveVitd: () => save([{ type:'vitd' }]),
+  saveMed: () => {
+    const name = val('medOther') || picked('medname');
+    if (!name) return toast('Pick or type the medicine name');
+    save([{ type:'med', detail: name, amount: val('medAmt') || null }]);
+  },
+  stopTimer: b => stopTimer(b.dataset.type, new Date()),
+  stopTimerAt: b => {
+    const r = S.running[b.dataset.type], t = val('endTime');
+    if (!t) return toast('Pick the time it ended');
+    const [h, m] = t.split(':').map(Number), end = new Date(); end.setHours(h, m, 0, 0);
+    if (end > new Date()) end.setDate(end.getDate() - 1);
+    if (end <= new Date(r.logged_at)) return toast('That\'s before it started at ' + tfmt(r.logged_at));
+    stopTimer(b.dataset.type, end);
+  },
+  discardTimer: async b => {
+    try { await api('entries?type=eq.' + b.dataset.type + '&end_at=is.null', { method:'DELETE' }); closeSheet(); toast('Discarded'); }
+    catch (e) { toast('Could not discard: ' + e.message); }
+    refresh();
+  },
+  openBirthday: () => SHEETS.birthday(),
+  saveBirthday: async () => {
+    const v = val('bdIn');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v > today()) return toast('Pick a date that isn\'t in the future');
+    try {
+      await api('baby_profile', { method:'POST', headers:{ Prefer:'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ id:1, name:'Beckham', birthday:v }) });
+      birthday = v; renderAll(); closeSheet(); toast('Birthday saved');
+    } catch (e) { toast('Not saved: ' + e.message); }
+  },
+  growthTab: b => { growthTab = b.dataset.v; renderGrowth(); },
+  copyDoctor: () => copyDoctor(),
+  saveQuestions: async () => {
+    try {
+      await api('baby_profile', { method:'POST', headers:{ Prefer:'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ id:1, name:'Beckham', next_questions: $('questionsIn').value }) });
+      qDirty = false; toast('Questions saved');
+    } catch (e) { toast('Not saved: ' + e.message); }
+  },
+  openVisit: () => SHEETS.visit(),
+  saveVisit: async () => {
+    const d = val('vDate'); if (!d) return toast('Pick the visit date');
+    const lb = num('vLb') || 0, oz = num('vOz') || 0, w = lb || oz ? lb*16 + oz : null, len = num('vLen') || null, head = num('vHead') || null;
+    if (w !== null && !(w >= 16 && w <= 800)) return toast('Check the weight');
+    if (len !== null && !(len >= 10 && len <= 60)) return toast('Check the length');
+    if (head !== null && !(head >= 8 && head <= 30)) return toast('Check the head size');
+    const ok = await insert('appointments', { visit_date:d, kind: picked('vkind') || 'Checkup', weight_oz:w, length_in:len, head_in:head, notes: val('vNotes') || null }, 'Visit saved');
+    if (!ok) return;
+    const when = atNoon(d).toISOString(), rows = [];
+    if (w) rows.push({ type:'weight', weight_oz: Math.round(w*10)/10 });
+    if (len) rows.push({ type:'length', length_in: len });
+    if (head) rows.push({ type:'head', head_in: head });
+    if (rows.length) try { await api('entries', { method:'POST', body: JSON.stringify(rows.map(r => ({ ...r, logged_at: when, logged_by: who, note:'Doctor visit' }))) }); refresh(); } catch {}
+  },
+  openVaccine: () => SHEETS.vaccine(),
+  saveVaccine: () => {
+    const d = val('vacDate'), names = [...pickedAll('vac'), val('vacOther')].filter(Boolean);
+    if (!d || !names.length) return toast('Pick the date and at least one vaccine');
+    insert('vaccines', names.map(n => ({ given_on:d, name:n, note: val('vacNote') || null })), names.length > 1 ? names.length + ' vaccines saved' : 'Vaccine saved');
+  },
+  milestone: b => SHEETS.milestone(b.dataset.key, b.dataset.kind, b.dataset.title),
+  saveMilestone: async b => {
+    if (needWho()) return;
+    const d = val('msDate'); if (!d) return toast('Pick a date');
+    try {
+      await api('milestones?on_conflict=key', { method:'POST', headers:{ Prefer:'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ key:b.dataset.key, kind:b.dataset.kind, title:b.dataset.title, done_on:d, note: val('msNote') || null, logged_by: who }) });
+      closeSheet(); toast('🎉 ' + b.dataset.title); refresh();
+    } catch (e) { toast('Not saved: ' + e.message); }
+  },
+  unmarkMilestone: async b => {
+    try { await api('milestones?key=eq.' + encodeURIComponent(b.dataset.key), { method:'DELETE' }); closeSheet(); toast('Removed'); refresh(); }
+    catch (e) { toast('Could not remove: ' + e.message); }
+  },
+  openCustomFirst: () => SHEETS.customFirst(),
+  saveCustomFirst: async () => {
+    const t = val('cfTitle'), d = val('cfDate');
+    if (!t || !d) return toast('Add what happened and the date');
+    const key = 'custom-' + Date.now().toString(36);
+    if (needWho()) return;
+    try {
+      await api('milestones', { method:'POST', body: JSON.stringify({ key, kind:'custom', title:t, done_on:d, note: val('cfNote') || null, logged_by: who }) });
+      closeSheet(); toast('🎉 ' + t); refresh();
+    } catch (e) { toast('Not saved: ' + e.message); }
+  },
+  toggleAge: b => { openAges[b.dataset.m] = !openAges[b.dataset.m]; renderMilestones(); },
+  delRow: async b => {
+    if (!b.classList.contains('arm')) {
+      document.querySelectorAll('.del.arm').forEach(x => { x.classList.remove('arm'); x.textContent = '×'; });
+      b.classList.add('arm'); b.textContent = 'Delete';
+      setTimeout(() => { b.classList.remove('arm'); b.textContent = '×'; }, 4000);
+      return;
+    }
+    try { await del(b.dataset.table, b.dataset.id); toast('Deleted'); } catch (e) { toast('Could not delete: ' + e.message); }
+    refresh();
+  }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const g = b.closest('[data-group]');
+  if (g && b.classList.contains('chip')) {
+    const on = b.getAttribute('aria-pressed') === 'true';
+    if (!g.hasAttribute('data-multi')) g.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed', on && g.hasAttribute('data-multi') ? 'false' : (on && !b.dataset.do ? 'false' : 'true'));
+  }
+  if (b.dataset.do && A[b.dataset.do]) A[b.dataset.do](b);
+});
+$('sheet').addEventListener('input', e => {
+  if (e.target.id === 'tempIn') {
+    const f = feverInfo(parseFloat(e.target.value)), w = $('feverWarn');
+    w.textContent = f.msg || '';
+    w.className = f.level === 'ok' ? 'warn hidden' : (f.level === 'call' ? 'warn' : 'warn caution');
+  }
+  if (e.target.id === 'medOther' && e.target.value) $('sheet').querySelectorAll('[data-group=medname] .chip').forEach(c => c.setAttribute('aria-pressed','false'));
+});
+const delBtn = (table, id) => '<button class="del" data-do="delRow" data-table="'+table+'" data-id="'+esc(id)+'" aria-label="Delete">×</button>';
+
+/* ===================== timers (sleep & tummy time) ===================== */
+async function startTimer(type){
+  if (needWho()) return;
+  try {
+    const [r] = await api('entries', { method:'POST', headers:{ Prefer:'return=representation' }, body: JSON.stringify([{ type, logged_by: who }]) });
+    S.running[type] = r; renderLog();
+    toast((type === 'sleep' ? 'Sleep' : 'Tummy time') + ' started', () => del('entries', r.id));
+    refresh();
+  } catch (e) { toast('Not started: ' + e.message); }
+}
+async function stopTimer(type, end){
+  try {
+    await api('entries?type=eq.' + type + '&end_at=is.null', { method:'PATCH', body: JSON.stringify({ end_at: end.toISOString() }) });
+    const r = S.running[type]; delete S.running[type];
+    closeSheet(); toast((type === 'sleep' ? 'Sleep' : 'Tummy time') + ' · ' + dur(minsBetween(r.logged_at, end))); refresh();
+  } catch (e) { toast('Not saved: ' + e.message); }
+}
+
+/* ===================== rendering ===================== */
+function totals(list){
+  const t = { bottles:0, oz:0, wet:0, poop:0, spit:0, vomit:0, maxTemp:null, sleep:0, tummy:0, vitd:false, meds:0 };
+  for (const e of list){
+    if (e.type === 'bottle'){ t.bottles++; t.oz += +e.oz; }
+    if (e.type === 'wet') t.wet++;
+    if (e.type === 'poop') t.poop++;
+    if (e.type === 'spitup'){ t.spit++; if (e.detail === 'Vomit') t.vomit++; }
+    if (e.type === 'temp') t.maxTemp = Math.max(t.maxTemp ?? 0, +e.temp_f);
+    if ((e.type === 'sleep' || e.type === 'tummy') && e.end_at) t[e.type] += minsBetween(e.logged_at, e.end_at);
+    if (e.type === 'vitd') t.vitd = true;
+    if (e.type === 'med') t.meds++;
+  }
+  return t;
+}
+const ICON = {
+  bottle:'<path d="M9 2h6M10 2v3M14 2v3M8 8a2 2 0 0 1 2-3h4a2 2 0 0 1 2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/><path d="M8 12h3M8 16h3"/>',
+  wet:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  poop:'<path d="M5 19h14a2 2 0 0 0 1-3.7 3 3 0 0 0-2-4.3 3 3 0 0 0-3-4 3 3 0 0 0-3-4c0 2-2 3-3 4a3 3 0 0 0-2 4 3 3 0 0 0-2 4.3A2 2 0 0 0 5 19z"/>',
+  both:'<path d="M12 5v14M5 12h14"/>',
+  sleep:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  tummy:'<circle cx="7" cy="9" r="2.5"/><path d="M3 17h18M10 14c2-2 5-2 9 0"/>',
+  vitd:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+  med:'<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 8l5 7"/>',
+  spitup:'<circle cx="12" cy="12" r="9"/><path d="M8 15c2 1.5 6 1.5 8 0M9 9h.01M15 9h.01"/>',
+  temp:'<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',
+  weight:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10a4 4 0 0 1 8 0M12 10l2-2"/>',
+  length:'<rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>',
+  head:'<circle cx="12" cy="11" r="7"/><path d="M5 11h14"/>'
+};
+const svg = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + ICON[k] + '</svg>';
+function renderLog(){
+  const t = totals(S.today), lb = S.lastBottle;
+  $('statusLine').innerHTML = (lb
+    ? '<span>Last bottle <b>' + esc(ago(lb.logged_at)) + '</b></span><span class="muted">' + esc((+lb.oz) + ' oz at ' + tfmt(lb.logged_at)) + '</span>'
+    : '<span class="muted">No bottles logged yet.</span>') +
+    '<span class="muted" style="flex-basis:100%">Today: ' + t.bottles + (t.bottles === 1 ? ' bottle · ' : ' bottles · ') + t.oz + ' oz · ' + t.wet + ' wet · ' + t.poop + ' poopy</span>';
+
+  const vit = S.today.find(e => e.type === 'vitd');
+  const timer = (k, idle, run) => { const r = S.running[k];
+    return r ? [run, 'Started ' + tfmt(r.logged_at) + ' · ' + dur(minsBetween(r.logged_at, new Date())) + ' · tap to stop', true] : [idle, 'Tap to start', false]; };
+  const [sl, ss, sr] = timer('sleep', 'Sleep', 'Sleeping'), [tl, ts, tr] = timer('tummy', 'Tummy time', 'Tummy time');
+  const tiles = [
+    ['bottle','Bottle','tap, then pick oz','wide'], ['wet','Wet'], ['poop','Poopy'], ['both','Wet + poopy','','wide'],
+    ['sleep', sl, ss, sr ? 'running' : ''], ['tummy', tl, ts, tr ? 'running' : ''],
+    ['vitd','Vitamin D', vit ? 'Given at ' + tfmt(vit.logged_at) : 'Tap when given', '', vit ? '✓ today' : ''], ['med','Medicine'],
+    ['spitup','Spit-up'], ['temp','Temperature'], ['weight','Weight'], ['length','Length'], ['head','Head size','circumference','wide']
+  ];
+  $('tiles').innerHTML = tiles.map(([k, label, sub, cls, chk]) =>
+    '<button class="tile t-' + (k === 'spitup' ? 'spit' : k) + ' ' + (cls || '') + '" data-do="tile" data-t="' + k + '">' + svg(k) +
+    '<span>' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (chk ? '<span class="chk">' + chk + '</span>' : '') + '</button>').join('');
+
+  const list = [...Object.values(S.running).filter(r => new Date(r.logged_at) < startOfToday()), ...S.today];
+  $('recentList').innerHTML = list.length ? list.map(e =>
+    '<li><span class="dot" style="background:' + COLORS[e.type] + '"></span>' +
+    '<span class="what' + (e.type === 'temp' ? ' ' + tempCls(e.temp_f, e.logged_at) : '') + '">' + esc(describe(e)) + '</span>' +
+    '<span class="when">' + esc(tfmt(e.logged_at) + (e.end_at ? '–' + tfmt(e.end_at) : '')) + '<br>' + esc(e.logged_by) + '</span>' + delBtn('entries', e.id) + '</li>').join('')
+    : '<li class="muted">Nothing logged yet today.</li>';
+}
+function renderSummary(){
+  const t = totals(S.today), lb = S.lastBottle;
+  $('sinceLine').textContent = lb ? 'Last bottle ' + ago(lb.logged_at) + ' (' + (+lb.oz) + ' oz)' : 'No bottles logged yet';
+  const s = [
+    ['Bottles', t.bottles], ['Total oz', t.oz], ['Wet', t.wet],
+    ['Poopy', t.poop], ['Spit-ups', t.spit + (t.vomit ? ' (' + t.vomit + ' vomit)' : '')],
+    ['High temp', t.maxTemp ? t.maxTemp.toFixed(1) + '°' : '—', t.maxTemp ? tempCls(t.maxTemp) : ''],
+    ['Sleep', t.sleep ? dur(t.sleep) : '—'], ['Tummy time', t.tummy ? dur(t.tummy) : '—'], ['Vitamin D', t.vitd ? '✓' : '—']
+  ];
+  $('todayStats').innerHTML = s.map(([l, v, c]) => '<div class="stat ' + (c || '') + '"><b>' + esc(v) + '</b><span>' + l + '</span></div>').join('');
+
+  $('daysCount').textContent = S.days.length > 4 ? S.days.length + ' days logged · scroll for more' : '';
+  $('daysList').innerHTML = S.days.length ? S.days.map(d => {
+    const f = [[d.bottles, 'bottles'], [+d.total_oz, 'oz'], [d.wet_diapers, 'wet'], [d.poopy_diapers, 'poopy'], [d.spit_ups, 'spit-ups']];
+    const extra = [];
+    if (+d.sleep_min) extra.push('<span><b>' + esc(dur(d.sleep_min)) + '</b> sleep</span>');
+    if (+d.tummy_min) extra.push('<span><b>' + esc(dur(d.tummy_min)) + '</b> tummy</span>');
+    if (d.vitamin_d) extra.push('<span><b>✓</b> vit D</span>');
+    if (+d.medicines) extra.push('<span><b>' + esc(d.medicines) + '</b> meds</span>');
+    if (d.highest_temp_f != null) extra.push('<span class="' + tempCls(d.highest_temp_f, parseDay(d.day)) + '"><b style="color:inherit">' + esc((+d.highest_temp_f).toFixed(1)) + '°F</b></span>');
+    return '<div class="day"><b>' + esc(dayLbl(d.day)) + '</b><div class="facts">' +
+      f.map(([n, l]) => '<span><b>' + esc(n) + '</b> ' + l + '</span>').join('') + extra.join('') + '</div></div>';
+  }).join('') : '<span class="muted">No days yet.</span>';
+
+  $('tempList').innerHTML = S.temps.length ? S.temps.map(w =>
+    '<div class="row"><span class="' + tempCls(w.temp_f, w.logged_at) + '"><b>' + esc((+w.temp_f).toFixed(1)) + '°F</b> ' + esc(w.detail ? w.detail.toLowerCase() : '') + '</span><span class="muted">' +
+    esc(dfmt(w.logged_at) + ' ' + tfmt(w.logged_at)) + '</span></div>').join('') : 'No temperatures yet.';
+  renderGrowth();
+}
+const GROWTH = {
+  weight: { col:'weight_oz', v: e => +e.weight_oz / 16, fmt: e => lbOz(+e.weight_oz), unit:'lb', color:'var(--pink)' },
+  length: { col:'length_in', v: e => +e.length_in, fmt: e => (+e.length_in) + ' in (' + (e.length_in*2.54).toFixed(1) + ' cm)', unit:'in', color:'var(--caramel)' },
+  head:   { col:'head_in', v: e => +e.head_in, fmt: e => (+e.head_in) + ' in (' + (e.head_in*2.54).toFixed(1) + ' cm)', unit:'in', color:'var(--slate)' }
+};
+function renderGrowth(){
+  document.querySelectorAll('[data-group=growth] .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === growthTab));
+  const g = GROWTH[growthTab], pts = S.growth.filter(e => e.type === growthTab).sort((a, b) => new Date(a.logged_at) - new Date(b.logged_at));
+  $('growthList').innerHTML = pts.length ? [...pts].reverse().map(e =>
+    '<div class="row"><span><b>' + esc(g.fmt(e)) + '</b>' + (e.note ? ' <span class="small">· ' + esc(e.note) + '</span>' : '') + '</span><span class="muted">' + esc(dfmt(e.logged_at)) + '</span></div>').join('')
+    : 'Nothing logged yet. Use the ' + growthTab + ' button on the Log tab or add a doctor visit.';
+  drawChart(pts, g);
+}
+function drawChart(pts, g){
+  const el = $('growthChart'), W = el.clientWidth || 320, H = 200, L = 44, R = 12, T = 12, B = 26;
+  if (pts.length < 2) { el.innerHTML = '<text x="' + W/2 + '" y="' + H/2 + '" text-anchor="middle">' + (pts.length ? 'Add one more to see a chart' : 'No data yet') + '</text>'; return; }
+  const xs = pts.map(p => +new Date(p.logged_at)), ys = pts.map(g.v);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  if (x1 === x0) x1 = x0 + 864e5;
+  const pad = (y1 - y0) * 0.15 || 1; y0 -= pad; y1 += pad;
+  const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (1 - (y - y0) / (y1 - y0)) * (H - T - B);
+  const ticks = [y0 + pad, (y0 + y1) / 2, y1 - pad];
+  el.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  el.innerHTML =
+    ticks.map(v => '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/>' +
+      '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v.toFixed(1) + '</text>').join('') +
+    '<text x="' + L + '" y="' + (H - 6) + '">' + esc(dfmt(x0)) + '</text><text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + esc(dfmt(x1)) + '</text>' +
+    '<text x="4" y="' + (T + 4) + '">' + g.unit + '</text>' +
+    '<polyline fill="none" stroke="' + g.color + '" stroke-width="3" stroke-linejoin="round" points="' + pts.map((p, i) => X(xs[i]) + ',' + Y(ys[i])).join(' ') + '"/>' +
+    pts.map((p, i) => '<circle cx="' + X(xs[i]) + '" cy="' + Y(ys[i]) + '" r="4.5" fill="' + g.color + '"/>').join('');
+}
+const growthObs = new ResizeObserver(() => { if (!$('tab-sum').classList.contains('hidden')) renderGrowth(); });
+growthObs.observe($('growthChart'));
+
+let qDirty = false;
+$('questionsIn').addEventListener('input', () => { qDirty = true; });
+function renderHealth(){
+  if (!qDirty && document.activeElement !== $('questionsIn')) $('questionsIn').value = S.profile.next_questions || '';
+  $('visitList').innerHTML = S.visits.length ? S.visits.map(v => {
+    const m = [v.weight_oz && lbOz(+v.weight_oz), v.length_in && (+v.length_in) + ' in long', v.head_in && 'head ' + (+v.head_in) + ' in'].filter(Boolean).join(' · ');
+    return '<div class="row" style="align-items:flex-start"><span><b>' + esc(dayLbl(v.visit_date)) + ' · ' + esc(v.kind) + '</b>' +
+      (m ? '<br><span class="small">' + esc(m) + '</span>' : '') + (v.notes ? '<br><span class="small" style="color:var(--ink)">' + esc(v.notes) + '</span>' : '') +
+      '<br><span class="small">' + esc(v.logged_by) + '</span></span>' + delBtn('appointments', v.id) + '</div>';
+  }).join('') : 'No visits yet.';
+  $('vaccineList').innerHTML = S.vaccines.length ? S.vaccines.map(v =>
+    '<div class="row"><span><b>' + esc(v.name) + '</b>' + (v.note ? '<br><span class="small">' + esc(v.note) + '</span>' : '') + '</span><span class="muted small" style="margin-left:auto">' + esc(dayLbl(v.given_on)) + '</span>' + delBtn('vaccines', v.id) + '</div>').join('')
+    : 'No vaccines logged yet.';
+  $('medList').innerHTML = S.meds.length ? S.meds.map(e =>
+    '<div class="row"><span><span class="dot" style="display:inline-block;margin-right:8px;background:' + COLORS[e.type] + '"></span>' + esc(describe(e)) + '</span><span class="muted small">' + esc(dfmt(e.logged_at) + ' ' + tfmt(e.logged_at)) + '<br>' + esc(e.logged_by) + '</span></div>').join('')
+    : 'Nothing logged yet.';
+}
+const openAges = {};
+function currentCheckpoint(){
+  const a = ageAt(new Date());
+  if (!a) return 2;
+  const next = DEV.find(([m]) => m >= a.months);
+  return next ? next[0] : 24;
+}
+function renderMilestones(){
+  const cur = currentCheckpoint();
+  if (openAges[cur] === undefined) openAges[cur] = true;
+  $('devList').innerHTML = DEV.map(([m, items]) => {
+    const done = items.filter((_, i) => S.miles['dev-' + m + 'm-' + i]).length;
+    let lastCat = '';
+    const body = openAges[m] ? items.map(([cat, title], i) => {
+      const key = 'dev-' + m + 'm-' + i, d = S.miles[key];
+      const head = cat !== lastCat ? '<div class="ms-cat">' + CAT_NAMES[cat] + '</div>' : ''; lastCat = cat;
+      return head + '<button class="ms' + (d ? ' done' : '') + '" data-do="milestone" data-key="' + key + '" data-kind="dev" data-title="' + esc(title) + '">' +
+        '<span class="box">' + (d ? '✓' : '') + '</span><span class="t">' + esc(title) + (d ? '<span class="d">' + esc(dayLbl(d.done_on)) + (d.note ? ' · ' + esc(d.note) : '') + '</span>' : '') + '</span></button>';
+    }).join('') + '<div class="gap"></div>' : '';
+    return '<div class="ms-age"><button data-do="toggleAge" data-m="' + m + '"><span>By ' + ageLabel(m) + (m === cur ? '<span class="now">now</span>' : '') +
+      '<div class="bar" style="width:140px"><i style="width:' + (done / items.length * 100) + '%"></i></div></span><span class="muted">' + done + ' of ' + items.length + ' ' + (openAges[m] ? '▴' : '▾') + '</span></button>' + body + '</div>';
+  }).join('');
+  const customs = Object.values(S.miles).filter(m => m.kind === 'custom').map(m => [m.key, m.title, 'custom']);
+  $('firstList').innerHTML = [...FIRSTS.map(([k, t]) => [k, t, 'first']), ...customs].map(([key, title, kind]) => {
+    const d = S.miles[key];
+    return '<button class="ms' + (d ? ' done' : '') + '" data-do="milestone" data-key="' + esc(key) + '" data-kind="' + kind + '" data-title="' + esc(title) + '">' +
+      '<span class="box">' + (d ? '✓' : '') + '</span><span class="t">' + esc(title) + (d ? '<span class="d">' + esc(dayLbl(d.done_on)) + (d.note ? ' · ' + esc(d.note) : '') + ' · ' + esc(d.logged_by) + '</span>' : '') + '</span></button>';
+  }).join('');
+}
+function renderAll(){ renderAge(); renderLog(); renderSummary(); renderHealth(); renderMilestones(); }
+
+/* ===================== copy for doctor ===================== */
+async function copyDoctor(){
+  const lines = ['Beckham' + (birthday ? ', ' + ageText('weeks') + ' old (born ' + dayLbl(birthday) + ')' : '') + ', last 7 days:', ...S.days.slice(0, 7).map(d =>
+    '- ' + dayLbl(d.day) + ': ' + d.bottles + ' bottles (' + (+d.total_oz) + ' oz), ' + d.wet_diapers + ' wet, ' + d.poopy_diapers + ' poopy, ' + d.spit_ups + ' spit-ups' +
+    (+d.vomits ? ' (' + d.vomits + ' vomit)' : '') + (+d.sleep_min ? ', sleep ' + dur(d.sleep_min) : '') + (+d.tummy_min ? ', tummy time ' + dur(d.tummy_min) : '') +
+    (d.vitamin_d ? ', vitamin D given' : '') + (d.highest_temp_f != null ? ', high temp ' + (+d.highest_temp_f).toFixed(1) + '°F' : ''))];
+  for (const k of ['weight','length','head']) {
+    const p = S.growth.filter(e => e.type === k).sort((a, b) => new Date(b.logged_at) - new Date(a.logged_at))[0];
+    if (p) lines.push('Latest ' + k + ': ' + GROWTH[k].fmt(p) + ' (' + dfmt(p.logged_at) + ')');
+  }
+  if ((S.profile.next_questions || '').trim()) lines.push('', 'Questions:', S.profile.next_questions.trim());
+  try { await navigator.clipboard.writeText(lines.join('\n')); toast('Copied. Paste it into a text or notes'); }
+  catch { toast('Copy not allowed here'); }
+}
+
+/* ===================== loading ===================== */
+let loading = false;
+async function refresh(){
+  if (!cfg.url || !cfg.key || loading) return;
+  loading = true;
+  try {
+    const since = encodeURIComponent(startOfToday().toISOString());
+    const opt = p => api(p).catch(() => []);   // older database setups may not have every table yet
+    const [t, lb, days, temps, growth, running, prof, miles, visits, vaccines, meds] = await Promise.all([
+      api('entries?select=*&logged_at=gte.' + since + '&order=logged_at.desc'),
+      api('entries?select=*&type=eq.bottle&order=logged_at.desc&limit=1'),
+      api('daily_summary?select=*&order=day.desc&limit=1000'),
+      api('entries?select=*&type=eq.temp&order=logged_at.desc&limit=500'),
+      api('entries?select=*&type=in.(weight,length,head)&order=logged_at.desc&limit=1000'),
+      opt('entries?select=*&type=in.(sleep,tummy)&end_at=is.null&order=logged_at.desc'),
+      opt('baby_profile?select=*&id=eq.1'),
+      opt('milestones?select=*'),
+      opt('appointments?select=*&order=visit_date.desc,created_at.desc'),
+      opt('vaccines?select=*&order=given_on.desc,name.asc'),
+      opt('entries?select=*&type=in.(vitd,med)&order=logged_at.desc&limit=200')
+    ]);
+    S.today = t; S.lastBottle = lb[0] || null; S.days = days; S.temps = temps; S.growth = growth;
+    S.running = {}; for (const r of running) if (!S.running[r.type]) S.running[r.type] = r;
+    S.profile = prof[0] || {}; birthday = S.profile.birthday || null;
+    S.miles = Object.fromEntries(miles.map(m => [m.key, m]));
+    S.visits = visits; S.vaccines = vaccines; S.meds = meds;
+    renderAll();
+  } catch (e) {
+    $('statusLine').innerHTML = '<span class="hot">Can\'t reach Supabase: ' + esc(e.message) + '</span>';
+  } finally { loading = false; }
+}
+setInterval(refresh, 30000);
+setInterval(() => { if (!document.hidden) { renderLog(); renderAge(); } }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+
+/* ===================== tabs, who, setup ===================== */
+document.querySelectorAll('nav [data-tab]').forEach(b => b.addEventListener('click', () => {
+  const name = b.dataset.tab;
+  for (const t of ['log','sum','health','miles']) $('tab-' + t).classList.toggle('hidden', t !== name);
+  document.querySelectorAll('nav [data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  scrollTo(0, 0);
+  if (name === 'sum') renderGrowth();
+  refresh();
+}));
+$('ageBtn').addEventListener('click', () => {
+  if (!birthday) return SHEETS.birthday();
+  ageUnit = UNITS[(UNITS.indexOf(ageUnit) + 1) % UNITS.length];
+  store.set('bk_ageunit', ageUnit); renderAge();
+});
+function showWho(){ $('whoWrap').classList.remove('hidden'); }
+function setWho(n){ who = n; store.set('bk_who', n); $('whoBtn').textContent = n + ' ▾'; $('whoWrap').classList.add('hidden'); }
+document.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => setWho(b.dataset.who)));
+$('whoBtn').addEventListener('click', showWho);
+$('cfgSave').addEventListener('click', async () => {
+  const url = $('cfgUrl').value.trim(), key = $('cfgKey').value.trim();
+  $('cfgErr').classList.add('hidden');
+  if (!/^https:\/\/.+/.test(url) || key.length < 20) { $('cfgErr').textContent = 'Check the URL and key.'; $('cfgErr').classList.remove('hidden'); return; }
+  cfg = { url, key };
+  try {
+    await api('entries?select=id&limit=1');
+    store.set('bk_cfg', JSON.stringify(cfg));
+    $('setupWrap').classList.add('hidden');
+    if (!who) showWho();
+    refresh();
+  } catch (e) {
+    $('cfgErr').textContent = 'Couldn\'t connect: ' + e.message + '. Did you run the SQL setup?';
+    $('cfgErr').classList.remove('hidden');
+  }
+});
+
+/* ===================== start ===================== */
+$('whoBtn').textContent = who ? who + ' ▾' : 'Who?';
+renderAll();
+if (!cfg.url || !cfg.key) $('setupWrap').classList.remove('hidden');
+else { if (!who) showWho(); refresh(); }
+}
+</script>
+</body>
+</html>
